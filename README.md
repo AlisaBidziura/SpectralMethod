@@ -1,28 +1,152 @@
-# SpectralMethod
-Spectral and GNN fraud detection research
+# Spectral Analysis of Financial Transaction Networks
 
-## Статья
+**Research project in graph theory, network science, and graph machine learning**
 
-- [PDF-версия статьи](Сравнение спектральных и пространственных методов графовой обработки транзакций.pdf)
-- [Исходный текст в docx](Сравнение спектральных и пространственных методов графовой обработки транзакций.docx)
+An applied research study on structural representations of financial transaction networks, spectral graph analysis, and graph-based methods for identifying anomalous transaction patterns.
 
-## СРАВНЕНИЕ СПЕКТРАЛЬНЫХ И ПРОСТРАНСТВЕННЫХ МЕТОДОВ ГРАФОВОЙ ОБРАБОТКИ ТРАНЗАКЦИЙ МЕЖДУ ФИЗИЧЕСКИМИ ЛИЦАМИ ДЛЯ ВЫЯВЛЕНИЯ АНОМАЛЬНЫХ ПАТТЕРНОВ
+The repository contains the research manuscript, experimental implementations, graph-structural analyses, and supporting materials.
 
-Аннотация. В статье рассматривается проблема обнаружения мошеннических операций в системах мобильных денежных переводов с использованием методов графового анализа. На примере синтетического датасета PaySim, содержащего 9,1 млн узлов и 12,7 млн рёбер, проведено сравнение спектрального подхода (анализ собственных векторов матрицы Лапласа) и пространственных подходов на основе графовых нейронных сетей (GCN, GraphSAGE). Цель работы – оценить сильные и слабые стороны каждого метода при решении задачи классификации клиентов по признаку вовлечённости в мошеннические схемы. Показано, что спектральный метод позволяет обнаруживать организованные мошеннические сообщества без использования размеченных данных, однако уступает графовым нейросетям в точности локального прогнозирования. Практическая значимость заключается в обосновании комбинированного подхода, сочетающего глобальный спектральный анализ и локальную нейросетевую классификацию. Результаты могут быть использованы при построении систем антифрода в финансовых организациях.
+> **Research scope.** The repository currently includes experiments built around the PaySim mobile-money transaction dataset. Separate investigations of temporal financial-network aggregation and spectral stability should be documented as a distinct experimental track, with their own data description, procedures, and results.
 
-Ключевые слова: графовые нейронные сети, спектральная кластеризация, детекция мошенничества, мобильные денежные переводы, транзакции физических лиц, GraphSAGE, антифрод, матрица Лапласа, финансовый мониторинг, кибербезопасность.
+## Research recognition
 
-## COMPARISON OF SPECTRAL AND SPATIAL METHODS OF GRAPH PROCESSING OF TRANSACTIONS BETWEEN INDIVIDUALS FOR DETECTING ABNORMAL PATTERNS
+**Laureate, Second Degree (II Degree Laureate)** — scientific conference award.
 
+The award recognizes the research work presented at the conference. The official diploma is available here:
 
-Annotation. The article addresses the problem of detecting fraudulent transactions in mobile money transfer systems using graph analysis methods. Using the synthetic PaySim dataset containing 9.1 million nodes and 12.7 million edges, we compare the spectral approach (analysis of eigenvectors of the Laplacian matrix) and spatial approaches based on graph neural networks (GCN, GraphSAGE). The aim is to evaluate the strengths and weaknesses of each method in classifying clients as fraudulent or legitimate. It is shown that the spectral method can detect organized fraudulent communities without labeled data but is inferior to graph neural networks in local prediction accuracy. The practical significance lies in justifying a combined approach that integrates global spectral analysis with local neural classification. The results can be used in developing fraud detection systems in financial organizations.
+[View the award diploma (PDF)](Диплом%20лауреата.pdf)
 
-Keywords: graph neural networks, spectral clustering, fraud detection, mobile money transfers, individual transactions, GraphSAGE, anti-fraud, Laplacian matrix, financial monitoring, cybersecurity.
+## Research question
 
+To what extent can graph structure and spectral representations reveal anomalous patterns in financial transaction networks, and how do global graph-based approaches compare with local message-passing models?
 
-## Данные
+The work explores the complementarity of structural graph analysis and graph neural networks. Particular attention is given to the distinction between isolated fraud-related structures and mixed connected components in which fraudulent and legitimate participants coexist.
 
-Используется открытый датасет PaySim:
-https://www.kaggle.com/datasets/ealaxi/paysim1
+## Research directions
 
-Скачайте `PS_20174392719_1491204439457_log.csv`.
+### 1. Graph construction and structural analysis
+
+- Representing financial transactions as directed sender–recipient relations.
+- Aggregating repeated transactions between account pairs.
+- Constructing sparse graph representations for large transaction networks.
+- Identifying connected components and characterizing their class composition.
+- Examining mixed components containing both fraud-associated and legitimate accounts.
+
+### 2. Spectral graph methods
+
+- Constructing adjacency and normalized graph Laplacian matrices.
+- Computing selected eigenvalues and eigenvectors of sparse Laplacian operators.
+- Exploring spectral embeddings and clustering.
+- Investigating whether global structural information can support the identification of anomalous groups.
+
+### 3. Graph neural networks
+
+The implementation explores spatial message-passing architectures, including:
+
+- Graph Convolutional Networks (GCN);
+- GraphSAGE.
+
+Node-level features include incoming and outgoing transaction counts, aggregated transaction volumes, mean transaction amounts, total degree, and net transaction flow.
+
+### 4. Evaluation
+
+The experimental code includes node-level classification and evaluation with standard metrics:
+
+- Precision;
+- Recall;
+- F1-score;
+- Accuracy;
+- ROC-AUC.
+
+The evaluation protocol and sampling strategy should be considered when interpreting these metrics. In particular, balanced sampling of nodes from mixed components changes the class distribution relative to the original network.
+
+## Experimental implementation
+
+The current PaySim implementation includes the following stages:
+
+1. Transaction data loading and aggregation.
+2. Identification of accounts participating in fraud-labelled transactions.
+3. Construction of graph representations.
+4. Connected-component analysis.
+5. Identification and characterization of mixed components.
+6. Feature engineering for account-level representations.
+7. Training of GCN and GraphSAGE models.
+8. Comparative evaluation of node classification performance.
+
+### Code map
+
+| File | Purpose |
+|---|---|
+| `Method1.py` | Spectral analysis, Laplacian eigenvectors, anomaly scoring, and clustering experiments |
+| `Method2.py` | Graph construction, node features, and graph neural network experiments |
+| `newtry.py` | Connected-component and fraud-structure analysis |
+| `spectralFinal.py` | Analysis of mixed components and GCN/GraphSAGE experiments |
+| `figures/` | Visualizations of graph components and transaction structures |
+| `top5_components.GEXF` | Exported graph representation for network visualization |
+| `Сравнение ... .pdf` | Research manuscript |
+| `Сравнение ... .docx` | Editable manuscript source |
+
+## Dataset
+
+The PaySim experiments use the publicly available synthetic mobile-money transaction dataset.
+
+Source: [PaySim — Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1)
+
+Download the dataset and place the file `PS_20174392719_1491204439457_log.csv` in the project root.
+
+The dataset is not redistributed in this repository.
+
+## Technologies
+
+- **Python**
+- **NumPy, pandas, SciPy**
+- **NetworkX**
+- **scikit-learn**
+- **PyTorch**
+- **PyTorch Geometric**
+
+## Running the experiments
+
+Install the required packages:
+
+```bash
+pip install numpy pandas scipy networkx scikit-learn torch torch-geometric
+```
+
+Place the PaySim CSV file in the repository root and execute the desired script:
+
+```bash
+python newtry.py
+python Method1.py
+python Method2.py
+python spectralFinal.py
+```
+
+The scripts represent different experimental stages and are not a single sequential pipeline. Their outputs may depend on the selected data subset, sampling configuration, random seed, and installed package versions.
+
+## Research manuscript
+
+**Сравнение спектральных и пространственных методов графовой обработки транзакций между физическими лицами для выявления аномальных паттернов**
+
+- [Read the manuscript (PDF)](Сравнение%20спектральных%20и%20пространственных%20методов%20графовой%20обработки%20транзакций.pdf)
+- [Editable manuscript (DOCX)](Сравнение%20спектральных%20и%20пространственных%20методов%20графовой%20обработки%20транзакций.docx)
+
+## Limitations and reproducibility
+
+- PaySim is a synthetic dataset; findings should not be interpreted as direct evidence of performance on real banking systems.
+- Fraud-associated account labels are derived from participation in fraud-labelled transactions; this operational definition does not necessarily establish that every connected participant is independently fraudulent.
+- Balanced sampling of nodes from mixed components changes the natural class prevalence.
+- A random node-level split in a graph does not constitute an independent network or temporal holdout when message passing can use edges involving nodes from different splits.
+- Reported metrics should be accompanied by the exact dataset subset, split strategy, random seeds, and model configuration.
+- The scripts are research prototypes; further work is needed to consolidate the pipeline, externalize configuration, and automate result logging.
+
+## Citation
+
+Citation metadata is provided in [CITATION.cff](CITATION.cff).
+
+## Author
+
+**Alisa Bidziura**  
+Undergraduate researcher in graph analysis, machine learning, and software engineering.
+
+[GitHub profile](https://github.com/AlisaBidziura)
