@@ -8,7 +8,7 @@ The repository contains the research manuscript, experimental implementations, g
 
 ## Research recognition
 
-**Laureate, Second Degree (III Degree Laureate)** — scientific conference award.
+**Laureate of the III Degree** — scientific conference award.
 
 The award recognizes the research work presented at the conference. The official diploma is available here:
 
@@ -58,25 +58,6 @@ The experimental code includes node-level classification and evaluation with sta
 
 The evaluation protocol and sampling strategy should be considered when interpreting these metrics. In particular, balanced sampling of nodes from mixed components changes the class distribution relative to the original network.
 
-## Related research extension: Temporal aggregation and network stability
-
-A complementary line of investigation examined how temporal aggregation affects the structural and spectral assessment of financial networks.
-
-The empirical analysis covered the period **2010-11-08 to 2016-01-25** and included:
-
-| Dataset characteristic | Value |
-|---|---:|
-| Network nodes | 5,881 |
-| Observations | 35,592 |
-| Unique dates | 1,769 |
-| Network snapshots | 58 |
-
-The temporal-resolution analysis considered window sizes of 30, 90, and 180 days, yielding 64, 22, and 11 windows, respectively.
-
-The experiments compared the stability of network characteristics under alternative temporal aggregation schemes. Within the investigated configurations, cumulative windows produced more stable estimates, whereas rolling windows exhibited greater variation. Additional analyses examined the consistency of centrality rankings using top-20 Jaccard similarity and Spearman rank correlations.
-
-**Interpretation.** These observations indicate that the choice of temporal aggregation can materially affect the structural representation used for network analysis. They should be interpreted within the tested dataset and windowing procedures, rather than as a universal property of financial networks.
-
 ## Experimental implementation
 
 The current PaySim implementation includes the following stages:
@@ -99,7 +80,6 @@ The current PaySim implementation includes the following stages:
 | `newtry.py` | Connected-component and fraud-structure analysis |
 | `spectralFinal.py` | Analysis of mixed components and GCN/GraphSAGE experiments |
 | `figures/` | Visualizations of graph components and transaction structures |
-| `top5_components.GEXF` | Exported graph representation for network visualization |
 | `Сравнение ... .pdf` | Research manuscript |
 | `Сравнение ... .docx` | Editable manuscript source |
 
